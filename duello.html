@@ -113,6 +113,18 @@
     }
     .hidden { display: none; }
     .error-icon { font-size: 48px; margin-bottom: 12px; }
+    /* 2 Kas 2026: sosyal kanıt rozeti (psikoloji haritası Faz 6) — rakam DB'den
+       gerçek haftalık çözen sayısı (514, 2 Kas); büyük değişirse elle tazele. */
+    .social-proof {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px; font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 20px;
+    }
   </style>
 </head>
 <body>
@@ -137,6 +149,7 @@
     <div class="logo">⚡</div>
     <h1>Sana meydan okundu!</h1>
     <p class="subtitle">Net Up'ı indir, aynı soruları çöz ve skorunuzu karşılaştır.</p>
+    <div class="social-proof">🔥 Bu hafta 500+ öğrenci Net Up'ta soru çözdü</div>
     <div class="code-box">
       <div class="code-label">MEYDAN KODU</div>
       <div class="code" id="code-text-1">------</div>
@@ -158,6 +171,7 @@
     <div class="logo">⚡</div>
     <h1>Sana meydan okundu!</h1>
     <p class="subtitle">Bu meydan okumayı telefonundaki Net Up uygulamasında çözebilirsin.</p>
+    <div class="social-proof">🔥 Bu hafta 500+ öğrenci Net Up'ta soru çözdü</div>
     <div class="code-box">
       <div class="code-label">MEYDAN KODU</div>
       <div class="code" id="code-text-2">------</div>
