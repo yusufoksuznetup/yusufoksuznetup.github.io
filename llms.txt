@@ -196,4 +196,5 @@ Site iki sınıf düzeyini kapsar. **8. sınıf:** altı dersin tamamı, **58 ko
 ## Kurumsal
 
 - [Gizlilik politikası](https://netup.website/netup-privacy/)
+- [Kullanım koşulları](https://netup.website/terms.html)
 - [Hesap silme](https://netup.website/netup-delete.html)
