@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LGS Puan Hesaplama 2026 | Net Hesapla (Ücretsiz) — Net Up</title>
-<meta name="description" content="LGS puan hesaplama 2026: doğru ve yanlış sayını gir, netini ve tahmini LGS puanını anında hesapla. Türkçe, Matematik, Fen, İnkılap, Din, İngilizce. Ücretsiz ve MEB katsayılarına uygun.">
+<meta name="description" content="LGS puan hesaplama 2026: doğru ve yanlış sayını gir, netini ve tahmini LGS puanını anında hesapla. Türkçe, Matematik, Fen, İnkılap, Din, İngilizce. Ücretsiz; MEB kılavuzundaki yönteme dayalı tahmin.">
 <link rel="canonical" href="https://netup.website/lgs-puan-hesaplama.html">
 <meta name="theme-color" content="#5B3FB8">
 
@@ -47,7 +47,7 @@
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "LGS net nasıl hesaplanır?", "acceptedAnswer": { "@type": "Answer", "text": "Her ders için Net = Doğru − (Yanlış ÷ 3) formülüyle hesaplanır. LGS'de 3 yanlış 1 doğruyu götürür." } },
-    { "@type": "Question", "name": "LGS puan hesaplama formülü nedir?", "acceptedAnswer": { "@type": "Answer", "text": "Tahmini LGS puanı = 194,752 + (Ders Neti × Ders Katsayısı) toplamı. Türkçe, Matematik ve Fen için katsayı 4; İnkılap, Din ve Yabancı Dil için 1'dir. Gerçek puan, sınav sonrası MEB'in açıkladığı ülke ortalaması ve standart sapmaya göre netleşir." } },
+    { "@type": "Question", "name": "LGS puan hesaplama formülü nedir?", "acceptedAnswer": { "@type": "Answer", "text": "MEB her testin netini standart puana çevirir, Türkçe, Matematik ve Fen için 4, İnkılap, Din ve Yabancı Dil için 1 ile çarpar ve toplamı 100-500 aralığına ölçekler. Bu araç aynı yöntemi geçmiş yıl verisiyle uygular: tahmini puan = 500 − (kaçırılan her net × o dersin puan değeri). Gerçek puan, sınav sonrası MEB'in açıkladığı ülke ortalaması ve standart sapmaya göre netleşir." } },
     { "@type": "Question", "name": "LGS kaç sorudan oluşur?", "acceptedAnswer": { "@type": "Answer", "text": "LGS toplam 90 sorudan oluşur: Türkçe 20, Matematik 20, Fen Bilimleri 20, T.C. İnkılap Tarihi 10, Din Kültürü 10, Yabancı Dil 10." } }
   ]
 }
@@ -137,6 +137,7 @@ a{color:inherit;text-decoration:none}
 .tbl{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:14px}
 .tbl th,.tbl td{padding:9px 12px;border:1px solid var(--line);text-align:left}
 .tbl th{background:var(--purple-50);font-weight:700;color:var(--purple-900)}
+@media(max-width:360px){.tbl th,.tbl td{padding:9px 7px}}
 .faq dt{font-weight:700;margin-top:14px;font-size:15px}
 .faq dd{margin:4px 0 0;color:var(--ink-700);font-size:15px}
 
@@ -243,7 +244,7 @@ footer a{color:var(--purple-600);font-weight:600}
   <!-- SEO içerik -->
   <article class="content">
     <h2>LGS Puanı Nasıl Hesaplanır?</h2>
-    <p>LGS (Liselere Geçiş Sınavı) puanı iki aşamada hesaplanır: önce her dersteki <b>net</b> sayısı bulunur, sonra bu netler ders katsayılarıyla ağırlıklandırılarak puana dönüştürülür.</p>
+    <p>LGS (Liselere Geçiş Sınavı) puanı iki aşamada hesaplanır: önce her dersteki <b>net</b> sayısı bulunur, sonra bu netler standart puana çevrilip ders katsayılarıyla ağırlıklandırılır ve 100–500 aralığına ölçeklenir.</p>
 
     <h3>1. Net Hesaplama</h3>
     <p>Her ders için net, şu formülle bulunur:</p>
@@ -251,19 +252,21 @@ footer a{color:var(--purple-600);font-weight:600}
     <p>LGS'de <b>3 yanlış 1 doğruyu götürür</b>. Boş bıraktığın sorular neti etkilemez.</p>
 
     <h3>2. Tahmini Puan Formülü</h3>
-    <div class="formula">Tahmini LGS Puanı = 194,752 + Σ (Ders Neti × Ders Katsayısı)</div>
-    <p>Türkçe, Matematik ve Fen Bilimleri katsayısı <b>4</b>; T.C. İnkılap Tarihi, Din Kültürü ve Yabancı Dil katsayısı <b>1</b>'dir. Gerçek puan, sınav sonrası ülke geneli istatistiklerine (ortalama ve standart sapma) göre netleşir; bu araç tahmini bir sonuç verir.</p>
+    <div class="formula">Tahmini LGS Puanı = 500 − Σ (Kaçırılan Net × Dersin Puan Değeri)</div>
+    <p>MEB'in yönteminde her testin neti önce o testin Türkiye ortalaması ve standart sapmasıyla <b>standart puana</b> çevrilir; standart puan Türkçe, Matematik ve Fen Bilimleri için <b>4</b>, T.C. İnkılap Tarihi, Din Kültürü ve Yabancı Dil için <b>1</b> ile çarpılır; toplam, en düşük 100 ve en yüksek 500 olacak şekilde ölçeklenir. Yani katsayılar doğrudan nete uygulanmaz ve bir netin kaç puan ettiği her yıl sınavın zorluğuna göre değişir.</p>
+    <p>Bu araç aynı yöntemi, MEB'in test bazında standart sapma yayımladığı son yıl olan 2022 verisiyle uygular; aşağıdaki tabloda her dersteki bir netin yaklaşık puan değeri yer alır. Tüm sorular doğruysa sonuç 500, hiç net yoksa yaklaşık 200 çıkar. Sonuç <b>tahmindir</b>; gerçek puanın birkaç puan farklı olması normaldir.</p>
+    <p><small>Kaynak: yöntem ve katsayılar — <a href="https://odsgm.meb.gov.tr/meb_iys_dosyalar/2026_04/69cfb9daaf8f2557696260_LGS_Basvuru_ve_Uygulama_K%C4%B1lavuzu_2026.pdf" rel="noopener">MEB 2026 Merkezî Sınav Başvuru ve Uygulama Kılavuzu</a> (Bölüm 11); standart sapmalar — <a href="https://cdn.eba.gov.tr/icerik/2022/06/2022_LGS_rapor.pdf" rel="noopener">MEB 2022 Merkezî Sınav Raporu</a> (doğru sayısı üzerinden). En düşük puan için tüm soruları yanlış yanıtlayan öğrenci varsayılmıştır.</small></p>
 
     <h2>LGS Ders Dağılımı ve Katsayılar</h2>
     <table class="tbl">
-      <tr><th>Ders</th><th>Soru</th><th>Katsayı</th></tr>
-      <tr><td>Türkçe</td><td>20</td><td>4</td></tr>
-      <tr><td>Matematik</td><td>20</td><td>4</td></tr>
-      <tr><td>Fen Bilimleri</td><td>20</td><td>4</td></tr>
-      <tr><td>T.C. İnkılap Tarihi</td><td>10</td><td>1</td></tr>
-      <tr><td>Din Kültürü ve Ahlak Bilgisi</td><td>10</td><td>1</td></tr>
-      <tr><td>Yabancı Dil</td><td>10</td><td>1</td></tr>
-      <tr><td><b>Toplam</b></td><td><b>90</b></td><td>—</td></tr>
+      <tr><th>Ders</th><th>Soru</th><th>Katsayı</th><th>1 net ≈ puan</th></tr>
+      <tr><td>Türkçe</td><td>20</td><td>4</td><td>4,16</td></tr>
+      <tr><td>Matematik</td><td>20</td><td>4</td><td>4,50</td></tr>
+      <tr><td>Fen Bilimleri</td><td>20</td><td>4</td><td>3,82</td></tr>
+      <tr><td>T.C. İnkılap Tarihi</td><td>10</td><td>1</td><td>1,85</td></tr>
+      <tr><td>Din Kültürü ve Ahlak Bilgisi</td><td>10</td><td>1</td><td>1,79</td></tr>
+      <tr><td>Yabancı Dil</td><td>10</td><td>1</td><td>1,43</td></tr>
+      <tr><td><b>Toplam</b></td><td><b>90</b></td><td>—</td><td>—</td></tr>
     </table>
 
     <h2>Sık Sorulan Sorular</h2>
@@ -314,20 +317,21 @@ footer a{color:var(--purple-600);font-weight:600}
 
   function hesapla(){
     clampInputs();
-    var toplamNet = 0, agirlikli = 0, rows = '';
-    subjects.forEach(function(s){
-      var k = +s.dataset.k;
+    // 1 netin puan değeri (sayfadaki ders sırasıyla): MEB yöntemi (SP×katsayı, 100–500 ölçek) + 2022 standart sapmaları
+    var C = [4.155, 4.496, 3.815, 1.849, 1.787, 1.434];
+    var toplamNet = 0, kayip = 0, rows = '';
+    subjects.forEach(function(s, i){
       var d = +s.querySelector('.d').value||0;
       var y = +s.querySelector('.y').value||0;
       var net = d - y/3;
       if(net < 0) net = 0;            // ekranda negatif net göstermeyelim
       toplamNet += net;
-      agirlikli += net * k;
+      kayip += (+s.dataset.max - net) * C[i];
       var name = s.querySelector('.name').childNodes[0].textContent.trim();
       rows += '<div class="row"><span>'+name+'</span><span>'+net.toFixed(2)+' net</span></div>';
     });
 
-    var puan = 194.752 + agirlikli;
+    var puan = 500 - kayip;
     if(puan < 100) puan = 100;
     if(puan > 500) puan = 500;
 
