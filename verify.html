@@ -108,7 +108,7 @@
         // Oturumu bu tarayıcıda bırakma
         await supabase.auth.signOut();
         show('ok', '✅', 'E-postan doğrulandı!',
-          'Harika! Artık Net Up hesabın tam yetkili. Uygulamaya geri dönebilirsin.',
+          'Harika! Artık şifreni unutursan hesabına yeniden ulaşabilirsin. Uygulamaya geri dönebilirsin.',
           'Bu sekmeyi kapatıp Net Up uygulamasını aç.');
       } catch (e) {
         show('err', '⚠️', 'Bir sorun oldu',
