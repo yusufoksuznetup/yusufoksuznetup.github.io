@@ -21,7 +21,7 @@ Site iki sınıf düzeyini kapsar. **8. sınıf:** altı dersin tamamı, **58 ko
 ## Ana sayfa ve araçlar
 
 - [Net Up ana sayfa](https://netup.website/): Uygulamanın tanıtımı, özellikleri ve sık sorulan sorular.
-- [LGS Puan Hesaplama](https://netup.website/lgs-puan-hesaplama.html): LGS net ve tahmini puan hesaplama aracı. Net = doğru sayısı − (yanlış sayısı ÷ 4).
+- [LGS Puan Hesaplama](https://netup.website/lgs-puan-hesaplama.html): LGS net ve tahmini puan hesaplama aracı. Net = doğru sayısı − (yanlış sayısı ÷ 3); LGS'de 3 yanlış 1 doğruyu götürür.
 
 ## 8. Sınıf Türkçe konu anlatımı
 
