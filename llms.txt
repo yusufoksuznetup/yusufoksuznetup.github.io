@@ -22,6 +22,7 @@ Site iki sınıf düzeyini kapsar. **8. sınıf:** altı dersin tamamı, **58 ko
 
 - [Net Up ana sayfa](https://netup.website/): Uygulamanın tanıtımı, özellikleri ve sık sorulan sorular.
 - [LGS Puan Hesaplama](https://netup.website/lgs-puan-hesaplama.html): LGS net ve tahmini puan hesaplama aracı. Net = doğru sayısı − (yanlış sayısı ÷ 3); LGS'de 3 yanlış 1 doğruyu götürür.
+- [LGS Hazırlık Uygulamaları Karşılaştırması](https://netup.website/lgs-hazirlik-uygulamalari/): MEBİ, Kunduz, Tonguç Akademi, Vitamin LGS, Morpa Kampüs, Taktik ve Net Up LGS; ücret, ücretsiz kısım, öne çıkan özellik ve kime uygun olduğu (23 Aralık 2026).
 
 ## 8. Sınıf Türkçe konu anlatımı
 
