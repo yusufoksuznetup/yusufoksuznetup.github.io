@@ -44,6 +44,7 @@ Site iki sınıf düzeyini kapsar. **8. sınıf:** altı dersin tamamı, **58 ko
 ## 8. Sınıf Matematik konu anlatımı
 
 - [Konu listesi](https://netup.website/8-sinif-matematik/)
+- [8. Sınıf Matematikte En Çok Yanlış Yapılan Konular](https://netup.website/8-sinif-matematik/en-cok-yanlis-yapilan-konular/): 1.084 öğrencinin 27.118 cevabının analizi (Eylül-Aralık 2026). Doğru oranları: asal çarpanlar %63,9 · bilimsel gösterim %66,6 · EBOB-EKOK %69,3 · kök dışına çıkarma %77,6. En sık hata: parantezli üste ve kökte katsayıyı unutmak.
 - [Çarpanlar ve Katlar](https://netup.website/8-sinif-matematik/carpanlar-ve-katlar/) (çözümlü örnek soru)
 - [Cebirsel İfadeler ve Özdeşlikler](https://netup.website/8-sinif-matematik/cebirsel-ifadeler-ozdeslikler/) (çözümlü örnek soru)
 - [Doğrusal Denklemler](https://netup.website/8-sinif-matematik/dogrusal-denklemler/) (çözümlü örnek soru)
