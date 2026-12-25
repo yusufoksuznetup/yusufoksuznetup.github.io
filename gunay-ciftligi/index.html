@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Günay Çiftliği</title>
+<meta name="claude:search" content="Website for Günay Çiftliği, a farm in Sinop, Türkiye, in Turkish. Painted paper-stage look: a big cream cow over golden fields, four product scenes (cattle, milk, butter, cheese), a snowy road to the farm and a contact area. Visitors switch the season, prepare a WhatsApp message and open directions.">
+<meta name="description" content="Sinop'ta besi, süt, yağ ve peynir. Günay Çiftliği'ne yazın veya yol tarifi alın.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Günay Çiftliği">
+<meta property="og:description" content="Sinop'ta besi, süt, yağ ve peynir.">
+<meta property="og:url" content="https://netup.website/gunay-ciftligi/">
+<meta property="og:image" content="https://netup.website/gunay-ciftligi/onizleme.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@72,900,100&family=Baloo+2:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17301f;--green:#1f4a33;--gold:#f4bf4a;--milk:#fffaf0;--red:#b23a2c;--snow:#e9f1f3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--gold);color:var(--ink);font:500 18px/1.5 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:900;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}
+p{margin:0;max-width:60ch}
+a{color:inherit}
+canvas{display:block;width:100%;height:100%}
+section,footer{position:relative}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:2.5px solid var(--ink);border-radius:26px 22px 28px 20px;background:var(--milk);color:var(--ink);font:600 17px/1.2 "Baloo 2",sans-serif;text-decoration:none;cursor:pointer;box-shadow:3px 5px 0 #17301f40;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-1px,-2px);box-shadow:4px 8px 0 #17301f40}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 2px 0 #17301f40}
+.btn.main{background:var(--red);color:#fff}
+
+.hero{height:clamp(640px,100svh,900px);overflow:hidden}
+.hero>canvas{position:absolute;inset:0;cursor:pointer}
+.hero .wrap{position:relative;height:100%;pointer-events:none}
+.hero a,.hero button{pointer-events:auto}
+header{display:flex;align-items:center;gap:8px 26px;padding-top:18px}
+header nav{display:flex;gap:4px 22px;margin-inline-start:auto}
+header nav a{display:flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}
+header nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.say{padding-top:clamp(6px,2vh,24px);max-width:560px}
+h1{font-size:clamp(50px,8.4vw,104px);line-height:.95}
+.say p{font-size:clamp(18px,2vw,22px);line-height:1.4;margin:18px 0 24px;max-width:26ch;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.seasons{position:absolute;bottom:58px;left:clamp(18px,4vw,48px);display:flex;gap:6px;background:var(--milk);border:2.5px solid var(--ink);border-radius:26px 22px 28px 20px;padding:4px}
+.seasons button{min-height:44px;padding:0 15px;border:0;border-radius:20px;background:none;color:var(--ink);font:600 16px "Baloo 2",sans-serif;cursor:pointer}
+.seasons [aria-pressed=true]{background:var(--green);color:#fff}
+
+.torn{position:absolute;left:0;bottom:calc(100% - 2px);width:100%;height:34px;display:block;filter:drop-shadow(0 -4px 3px #17301f38);pointer-events:none;z-index:2}
+
+.goods{background:var(--milk)}
+.goods .wrap{padding-block:64px 56px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 60px;align-items:end}
+.goods .wrap p{font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid article{display:flex;flex-direction:column;padding-bottom:64px}
+.grid .art{height:clamp(270px,33vw,460px)}
+.grid .txt{padding:26px clamp(18px,4vw,48px) 0;display:grid;gap:10px;justify-items:start}
+.grid h3{font-size:clamp(34px,4vw,48px)}
+.besi{background:#8fbf62}.sut{background:#9fd3e0}.yag{background:#f7cf5e}.peynir{background:#bf4430;color:#fff}
+.peynir p{color:#fff}
+.ask{background:none;border:0;padding:8px 0;min-height:44px;color:inherit;font:600 17px "Baloo 2",sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer}
+.ask:hover{text-decoration-thickness:4px}
+
+.road{height:clamp(600px,88svh,820px);background:var(--snow)}
+.road>canvas{position:absolute;inset:0}
+.road .wrap{position:relative;padding-top:72px;display:grid;gap:16px;justify-items:start}
+.road p{font-size:19px;max-width:34ch}
+
+.talk{background:var(--green);color:#fdf6e3}
+.talk .wrap{padding-block:72px 84px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 70px;align-items:start}
+.talk h2+p{margin-top:16px;font-size:19px}
+dl{margin:32px 0 0;display:grid;gap:18px}
+dt{font-weight:600;color:var(--gold)}
+dd{margin:0;font-size:20px}
+.note{background:var(--milk);color:var(--ink);padding:30px clamp(20px,3vw,36px) 34px;transform:rotate(-1.1deg);clip-path:polygon(0 1.2%,14% 0,33% 1%,58% .2%,80% 1.3%,100% 0,99.2% 24%,100% 52%,99.3% 78%,100% 99%,78% 100%,52% 98.8%,27% 100%,0 98.9%,.8% 70%,0 41%)}
+.note h3{font-size:28px;margin-bottom:16px}
+.picks{display:flex;flex-wrap:wrap;gap:10px}
+.picks button{min-height:46px;padding:0 20px;border:2.5px solid var(--ink);border-radius:22px 26px 20px 24px;background:transparent;color:var(--ink);font:600 17px "Baloo 2",sans-serif;cursor:pointer}
+.picks [aria-pressed=true]{background:var(--gold)}
+#msg{margin:22px 0;padding:18px 0;border-block:2.5px dashed #17301f55;font-size:21px;line-height:1.45;min-height:98px}
+#said{margin-top:14px;font-weight:500;min-height:1.5em}
+footer{background:var(--ink);color:#fdf6e3}
+footer .wrap{padding-block:34px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;justify-content:space-between}
+footer b{font:900 24px Fraunces,serif}
+
+@media(max-width:760px){
+ header nav a:not(.keep){display:none}
+ .say{padding-top:12px}.say p{margin:12px 0 18px}
+ .seasons{left:50%;transform:translateX(-50%);bottom:48px}.seasons button{padding:0 12px}
+ .goods .wrap,.talk .wrap,.grid{grid-template-columns:minmax(0,1fr)}
+ .goods .wrap{padding-block:48px 40px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero" id="ust">
+  <canvas id="cHero" role="img" aria-label="Boyalı kâğıt sahne: tarlaların önünde boynuzlu krem rengi bir inek, arkada kırmızı ahır ve orman"></canvas>
+  <div class="wrap">
+    <header>
+      <nav aria-label="Sayfa bölümleri">
+        <a href="#urunler">Ürünler</a><a href="#yol">Çiftliğe gelin</a><a class="keep" href="#iletisim">İletişim</a>
+      </nav>
+    </header>
+    <div class="say">
+      <h1>Günay Çiftliği</h1>
+      <p>Sinop'ta besi, süt, yağ ve peynir.</p>
+      <div class="row"><a class="btn main" href="#iletisim">Bize yazın</a><a class="btn" data-map href="#yol">Yol tarifi</a></div>
+    </div>
+    <div class="seasons" id="seasons" role="group" aria-label="Çiftliğin mevsimi">
+      <button type="button" data-s="ilkbahar">İlkbahar</button><button type="button" data-s="yaz">Yaz</button><button type="button" data-s="sonbahar">Sonbahar</button><button type="button" data-s="kis">Kış</button>
+    </div>
+  </div>
+</section>
+
+<section class="goods" id="urunler">
+  <div class="wrap">
+    <h2>Ahırdan sofraya dört iş</h2>
+    <p>Hayvan yetiştiriyoruz. Sütü, yağı ve peyniri de aynı çiftlikten soruyorsunuz.</p>
+  </div>
+  <div class="grid">
+    <article class="besi"><div class="art"><canvas id="cBesi" role="img" aria-label="Çayırda otlayan inek ve buzağı"></canvas></div>
+      <div class="txt"><h3>Besi</h3><p>Besi hayvanı arıyorsanız elde ne olduğunu, kilosunu ve fiyatını doğrudan çiftlikten öğrenin.</p><button class="ask" type="button" data-p="besi">Besi hayvanı sorun</button></div></article>
+    <article class="sut"><div class="art"><canvas id="cSut" role="img" aria-label="Güğümden cam sürahiye dökülen süt"></canvas></div>
+      <div class="txt"><h3>Süt</h3><p>Her şey sütle başlar. Ne kadar istediğinizi yazın, günün durumunu size söyleyelim.</p><button class="ask" type="button" data-p="süt">Süt sorun</button></div></article>
+    <article class="yag"><div class="art"><canvas id="cYag" role="img" aria-label="Çalışan ahşap yayık ve tabakta tereyağı"></canvas></div>
+      <div class="txt"><h3>Yağ</h3><p>Sütün kreması dövüldükçe yağ ayrılır, toplanır, kalıba girer. Kahvaltıya da tencereye de yakışır.</p><button class="ask" type="button" data-p="yağ">Yağ sorun</button></div></article>
+    <article class="peynir"><div class="art"><canvas id="cPeynir" role="img" aria-label="Tahta üzerinde dilimlenen peynir tekeri"></canvas></div>
+      <div class="txt"><h3>Peynir</h3><p>Süt mayalanır, süzülür, dinlenir. Hangi peynirin hazır olduğunu sormanız yeter.</p><button class="ask" type="button" data-p="peynir">Peynir sorun</button></div></article>
+  </div>
+</section>
+
+<section class="road" id="yol">
+  <canvas id="cYol" role="img" aria-label="Karlı ormanın içinden çiftlik kapısına çıkan yolda kırmızı bir traktör"></canvas>
+  <div class="wrap">
+    <h2>Kışın da yolumuz belli</h2>
+    <p>Çiftlik Sinop'ta, ağaçların arasında. Gelmeden önce haber verin.</p>
+    <a class="btn main" data-map href="#iletisim">Haritada aç</a>
+  </div>
+</section>
+
+<section class="talk" id="iletisim">
+  <div class="wrap">
+    <div>
+      <h2>Ne lazımsa yazın</h2>
+      <p>Ürünü seçin, mesajınız hazır olsun.</p>
+      <dl>
+        <div><dt>Telefon ve WhatsApp</dt><dd id="tel">Numara eklenecek</dd></div>
+        <div><dt>Yer</dt><dd><a data-map href="#yol">Günay Çiftliği, Sinop</a></dd></div>
+      </dl>
+    </div>
+    <div class="note">
+      <h3>Mesajınız</h3>
+      <div class="picks" id="picks" role="group" aria-label="Ürün seçin">
+        <button type="button" data-p="besi">Besi</button><button type="button" data-p="süt">Süt</button><button type="button" data-p="yağ">Yağ</button><button type="button" data-p="peynir">Peynir</button>
+      </div>
+      <p id="msg" aria-live="polite"></p>
+      <div class="row"><a class="btn main" id="wa" hidden>WhatsApp'ta gönder</a><button class="btn" id="copy" type="button">Mesajı kopyala</button></div>
+      <p id="said" role="status"></p>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><b>Günay Çiftliği</b><span>Besi, süt, yağ, peynir</span><a href="#ust">Başa dön</a></div></footer>
+
+<script>
+{
+/* ------- Çiftliğin bilgileri: numarayı buraya yazın, örnek biçim "905XXXXXXXXX" ------- */
+const PHONE = "";
+const MAP = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Günay Çiftliği Sinop");
+
+/* ------- Bağlantılar ve mesaj ------- */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+for (const a of $$("[data-map]")) { a.href = MAP; a.target = "_blank"; a.rel = "noopener"; }
+const picked = new Set(["süt"]);
+const names = { besi: "besi hayvanı", "süt": "süt", "yağ": "yağ", peynir: "peynir" };
+function message() {
+  const l = Object.keys(names).filter(k => picked.has(k)).map(k => names[k]);
+  const what = l.length > 1 ? l.slice(0, -1).join(", ") + " ve " + l.at(-1) : l[0];
+  return what ? `Merhaba, ${what} hakkında bilgi almak istiyorum.` : "Merhaba, çiftlik hakkında bilgi almak istiyorum.";
+}
+function sync() {
+  for (const b of $$("#picks button")) b.setAttribute("aria-pressed", picked.has(b.dataset.p));
+  $("#msg").textContent = message(); $("#said").textContent = "";
+  if (PHONE) $("#wa").href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`;
+}
+if (PHONE) {
+  $("#wa").hidden = false; $("#wa").target = "_blank"; $("#wa").rel = "noopener";
+  const a = document.createElement("a"); a.href = "tel:+" + PHONE;
+  a.textContent = "+" + PHONE.replace(/^(90)(\d{3})(\d{3})(\d{2})(\d{2})$/, "$1 $2 $3 $4 $5"); $("#tel").replaceChildren(a);
+}
+$("#picks").addEventListener("click", e => { const p = e.target.dataset.p; if (!p) return; picked.has(p) ? picked.delete(p) : picked.add(p); sync(); });
+for (const b of $$(".ask")) b.addEventListener("click", () => { picked.clear(); picked.add(b.dataset.p); sync(); $("#iletisim").scrollIntoView(); });
+$("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(message()); $("#said").textContent = "Mesaj kopyalandı."; }
+  catch { getSelection().selectAllChildren($("#msg")); $("#said").textContent = "Metin seçildi, kopyalayabilirsiniz."; }
+});
+sync();
+
+/* ------- Bölümlerin yırtık kâğıt kenarı ------- */
+const rnd = i => { const s = Math.sin(i * 91.7 + 13.1) * 24634.63; return s - Math.floor(s); };
+$$(".goods,.road,.talk,footer").forEach((el, n) => {
+  let d = "M0 40"; for (let i = 0; i <= 90; i++) d += `L${i * 20} ${(9 + rnd(i + n * 200) * 11 + Math.sin(i * .37 + n) * 6).toFixed(1)}`;
+  el.insertAdjacentHTML("afterbegin", `<svg class="torn" viewBox="0 0 1800 36" preserveAspectRatio="none" aria-hidden="true"><path fill="${getComputedStyle(el).backgroundColor}" d="${d}L1800 40Z"/></svg>`);
+});
+
+/* ------- Boya: yıkama, kenarda toplanan pigment, kâğıt dokusu, mürekkep çizgisi ------- */
+const TAU = Math.PI * 2, INK = "#1d2b22", sin = Math.sin, cos = Math.cos;
+let g, tick = 0, id = 0;                       // etkin bağlam, titreme karesi, şekil sırası
+const grain = document.createElement("canvas"); grain.width = grain.height = 256;
+{ const c = grain.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 240; i++) { const x = rnd(i) * 256, y = rnd(i + 300) * 256, r = 6 + rnd(i + 600) * 30, v = 178 + rnd(i + 900) * 60 | 0;
+    for (const a of [-256, 0, 256]) for (const b of [-256, 0, 256]) { const q = c.createRadialGradient(x + a, y + b, 0, x + a, y + b, r); q.addColorStop(0, `rgba(${v},${v},${v},.42)`); q.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = q; c.fillRect(x + a - r, y + b - r, r * 2, r * 2); } }
+  const m = c.getImageData(0, 0, 256, 256); for (let i = 0; i < m.data.length; i += 4) { const n = (rnd(i) - .5) * 34; for (let k = 0; k < 3; k++) m.data[i + k] += n; } c.putImageData(m, 0, 0); }
+const pats = new WeakMap();
+const pat = () => { if (!pats.has(g)) pats.set(g, g.createPattern(grain, "repeat")); return pats.get(g); };
+function path(p, o, k) {
+  const b = o.b ?? 1, q = p.map(([x, y], i) => [x + (rnd(k * 7.3 + i * 3.1 + tick * 57) - .5) * 2 * b, y + (rnd(k * 5.9 + i * 8.7 + tick * 31) - .5) * 2 * b]), n = q.length;
+  g.beginPath();
+  if (!o.c) { q.forEach((a, i) => i ? g.lineTo(...a) : g.moveTo(...a)); if (!o.open) g.closePath(); return; }
+  const mid = (a, c) => [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2];
+  if (o.open) { g.moveTo(...q[0]); for (let i = 1; i < n - 1; i++) g.quadraticCurveTo(...q[i], ...mid(q[i], q[i + 1])); g.lineTo(...q[n - 1]); }
+  else { g.moveTo(...mid(q[n - 1], q[0])); q.forEach((a, i) => g.quadraticCurveTo(...a, ...mid(a, q[(i + 1) % n]))); g.closePath(); }
+}
+/* o: c eğri, w çizgi kalınlığı (0 yok), sh gölge, a saydamlık, e kenar genişliği, b titreme */
+function P(p, col, o = {}) {
+  const k = ++id, w = o.w ?? 2.2; g.save(); g.globalAlpha *= o.a ?? 1; g.lineJoin = g.lineCap = "round";
+  if (o.sh) { g.save(); g.globalAlpha *= .22; g.translate(o.sh * .4, o.up ? -o.sh : o.sh); path(p, o, k); g.fillStyle = "#14261c"; g.fill(); g.restore(); }
+  path(p, o, k); g.fillStyle = col; g.fill();
+  g.save(); g.clip(); g.strokeStyle = "#14261c"; g.globalAlpha *= .2; g.lineWidth = o.e ?? 9; g.stroke(); g.restore();
+  g.save(); g.globalCompositeOperation = "multiply"; g.globalAlpha *= .75; g.fillStyle = pat(); g.fill(); g.restore();
+  if (w) { g.strokeStyle = o.ink || INK; g.lineWidth = w; path(p, o, k + .4); g.stroke(); }
+  g.restore();
+}
+function L(p, w, col = INK, o = {}) { g.save(); g.globalAlpha *= o.a ?? 1; g.lineJoin = g.lineCap = "round"; g.strokeStyle = col; g.lineWidth = w; path(p, { c: 1, b: .7, ...o, open: 1 }, ++id); g.stroke(); g.restore(); }
+const E = (x, y, rx, ry = rx, n = 14, r = 0) => Array.from({ length: n }, (_, i) => { const a = i / n * TAU, u = cos(a) * rx * 1.02, v = sin(a) * ry * 1.02; return [x + u * cos(r) - v * sin(r), y + u * sin(r) + v * cos(r)]; });
+const R = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+const at = (x, y, s, r, f) => { g.save(); g.translate(x, y); g.rotate(r); Array.isArray(s) ? g.scale(...s) : g.scale(s, s); f(); g.restore(); };
+const lobes = (x, y, rx, ry, n, amp = .2) => Array.from({ length: n * 4 }, (_, i) => { const a = i / (n * 4) * TAU, m = 1 + amp * Math.abs(sin(a * n / 2)); return [x + cos(a) * rx * m, y + sin(a) * ry * m]; });
+const ridge = (W, H, f, s = 24) => { const p = [[-30, H + 40]]; for (let x = -30; x <= W + 30 + s; x += s) p.push([x, f(x)]); p.push([W + 60, H + 40]); return p; };
+
+/* ------- Parçalar ------- */
+function pine(x, y, h, col, snow) { P(R(x - h * .04, y - h * .15, h * .08, h * .17), "#6b4429", { w: 1.5 });
+  for (let i = 0; i < 3; i++) { const b = y - h * (.12 + i * .25), w = h * (.27 - i * .06), top = b - h * .4; P([[x - w, b], [x, top], [x + w, b], [x + w * .4, b - h * .03], [x, b + h * .03], [x - w * .4, b - h * .03]], col, { w: 1.6, e: 5 });
+    if (snow) P([[x - w * .5, b - h * .2], [x, top], [x + w * .5, b - h * .2], [x + w * .15, b - h * .16], [x - w * .1, b - h * .22]], "#fbfdfd", { w: 0, e: 2 }); } }
+function leafy(x, y, h, col, bare) { L([[x, y], [x + 1, y - h * .5], [x, y - h * .9]], h * .05, "#5d3f2a", { b: .4 });
+  for (const [a, b, c] of [[-.2, .82, .45], [.2, .78, .5], [-.12, .97, .66], [.14, .95, .7]]) L([[x, y - h * c], [x + h * a, y - h * b]], h * .022, "#5d3f2a");
+  if (!bare) P(lobes(x, y - h * .68, h * .24, h * .33, 6), col, { c: 1, w: 1.6, e: 6 }); }
+function barn(x, y, s, snow) { at(x, y, s, 0, () => {
+  P(R(74, -150, 44, 152), "#d9d2bd", { sh: 5 }); P([[70, -148], [78, -178], [96, -188], [114, -178], [122, -148]], snow ? "#fbfdfd" : "#8c9a94", { c: 0 });
+  for (let i = 1; i < 5; i++) L([[75, -150 + i * 30], [117, -150 + i * 30]], 1.4, INK, { a: .5 });
+  P([[-80, 2], [-80, -72], [-54, -112], [0, -138], [54, -112], [80, -72], [80, 2]], "#b23a2c", { sh: 6 });
+  P([[-92, -66], [-62, -116], [0, -148], [62, -116], [92, -66], [80, -64], [54, -104], [0, -132], [-54, -104], [-80, -64]], snow ? "#fbfdfd" : "#5c3326");
+  P(R(-32, -62, 64, 64), "#8d2a20", { w: 0 }); for (const p of [[[-32, 2], [-32, -62], [32, -62], [32, 2]], [[-32, -62], [32, 2]], [[32, -62], [-32, 2]], [[0, -62], [0, 2]]]) L(p, 4, "#fdf3dc", { c: 0 });
+  P(R(-14, -106, 28, 24), "#3a2420", { ink: "#fdf3dc", w: 3 }); }); }
+function fence(x0, x1, f, s = 1) { for (let x = x0; x <= x1; x += 58 * s) P(R(x - 4 * s, f(x) - 44 * s, 8 * s, 50 * s), "#9c6b3f", { w: 1.6, e: 3 });
+  for (const h of [34, 16]) { const p = []; for (let x = x0; x <= x1 + 1; x += 29 * s) p.push([x, f(x) - h * s]); L(p, 6 * s, INK); L(p, 3.4 * s, "#b98450"); } }
+function cloud(x, y, s, col) { at(x, y, s, 0, () => P(lobes(0, 0, 78, 24, 7, .32), col, { c: 1, w: 0, sh: 5, e: 5 })); }
+/* yandan inek; ayaklar y=0 */
+function sideCow(x, y, s, t, o = {}) { const c = o.col || "#f3e2c0", d = o.spot || "#b26a35", tail = sin(t * 2 + x) * .25; at(x, y, [s * (o.flip ? -1 : 1), s], 0, () => {
+  for (const lx of [-62, 44]) P([[lx, -58], [lx + 17, -58], [lx + 14, -2], [lx + 2, -2]], "#d6bd93", { w: 2 });
+  at(-84, -112, 1, tail, () => { L([[0, 0], [-14, 26], [-12, 62]], 5, INK); L([[0, 0], [-14, 26], [-12, 62]], 2.6, c); P(E(-12, 68, 6, 13, 8), d, { c: 1, w: 1.6 }); });
+  P([[-88, -112], [-40, -122], [20, -118], [76, -124], [92, -90], [80, -52], [20, -40], [-50, -42], [-92, -60]], c, { c: 1, sh: 5 });
+  P(E(-34, -92, 26, 20, 9, .3), d, { c: 1, w: 0 }); P(E(32, -72, 17, 13, 9), d, { c: 1, w: 0 });
+  P(E(-34, -42, 15, 9, 9), "#eaa28f", { c: 1, w: 1.6 });
+  for (const lx of [-82, 60]) P([[lx, -62], [lx + 20, -62], [lx + 17, 0], [lx + 2, 0]], c, { w: 2.2 });
+  for (const lx of [-81, 61]) P(R(lx, -8, 18, 9), "#4a3527", { w: 1.4, e: 2 });
+  at(84, -108, 1, (o.head ?? .75) + sin(t * 1.3 + x) * .06, () => {
+    P([[-18, -20], [16, -20], [22, 22], [-20, 26]], c, { c: 1, w: 2 });
+    if (!o.calf) { L([[14, -18], [20, -36], [34, -40]], 8, INK); L([[14, -18], [20, -36], [34, -40]], 4.4, "#e8cd8e"); }
+    P([[6, -20], [40, -18], [72, -4], [74, 14], [50, 20], [12, 14]], c, { c: 1 }); P(E(68, 6, 13, 12, 9), "#eaa28f", { c: 1, w: 1.8 }); P(E(72, 3, 2, 2.4, 6), INK, { c: 1, w: 0 });
+    P([[8, -14], [-8, -26], [-22, -18], [-4, -6]], d, { c: 1, w: 1.8 }); P(E(36, -4, 3.4, 4, 7), INK, { c: 1, w: 0 }); }); }); }
+
+/* logodaki inek: önden, boynuzlu */
+function cow(t, look, hit) {
+  const chew = sin(t * 5) * (sin(t * .7) > -.2 ? 1 : 0), blink = (t % 4.3) < .16 || hit > 0 && hit < .5, breathe = sin(t * 1.6) * 3;
+  const C = "#f6e7c8", D = "#e2c796", B = "#b86f38";
+  P([[-300, 520], [-270, 300], [-190, 170], [-90, 90], [90, 90], [190, 170], [270, 300], [300, 520]].map(([x, y]) => [x, y + breathe]), D, { c: 1, w: 4, sh: 14, e: 22 });
+  P([[-96, 60], [96, 60], [130, 250], [70, 400], [0, 440], [-70, 400], [-130, 250]].map(([x, y]) => [x, y + breathe]), C, { c: 1, w: 0, e: 12 });
+  for (const s of [-1, 1]) L([[s * 60, 300], [s * 40, 350], [s * 52, 396]], 4, "#c7a468");
+  /* tasma ve çan */
+  P([[-124, 190], [0, 262], [124, 190], [132, 224], [0, 300], [-132, 224]], "#1f4a33", { w: 3.4, sh: 6 });
+  at(0, 282, 1, sin(t * 2.2) * .07 + hit * sin(t * 18) * .3, () => { P(E(0, 64, 11, 12, 9), "#6b4a1c", { c: 1, w: 3 }); P([[-20, 0], [20, 0], [30, 36], [42, 60], [-42, 60], [-30, 36]], "#f0b53c", { w: 3.6, sh: 5 }); L([[-14, 12], [-20, 44]], 5, "#fdeab5"); });
+  at(look[0] * 8, look[1] * 6 + breathe * .5, 1, sin(t * .8) * .018, () => {
+    for (const s of [-1, 1]) g.save(), g.scale(s, 1),
+      P([[52, -142], [120, -152], [176, -178], [206, -226], [204, -286], [240, -232], [226, -164], [170, -116], [90, -98]], "#ecd296", { c: 1, w: 4, sh: 8 }),
+      P([[207, -236], [204, -290], [238, -234], [226, -206]], "#7a5331", { c: 1, w: 0, e: 4 }),
+      at(92, -72, 1, (sin(t * 1.1 + s) > .93 ? sin(t * 26) * .16 : 0) + hit * sin(t * 22) * .25 + .06, () => { P([[0, -22], [60, -48], [128, -34], [168, 8], [118, 44], [50, 36], [2, 20]], B, { c: 1, w: 4, sh: 8, e: 14 }); P([[34, -10], [78, -22], [128, 2], [84, 22], [36, 14]], "#e9b184", { c: 1, w: 0, e: 6 }); }),
+      g.restore();
+    P([[-60, -172], [0, -186], [60, -172], [106, -118], [112, -52], [92, 24], [84, 96], [60, 170], [0, 190], [-60, 170], [-84, 96], [-92, 24], [-112, -52], [-106, -118]], C, { c: 1, w: 4.2, sh: 12, e: 20 });
+    for (const s of [-1, 1]) P([[s * 98, -96], [s * 74, -10], [s * 66, 70], [s * 82, 88], [s * 96, 10], [s * 108, -50]], D, { c: 1, w: 0, e: 2, a: .75 });
+    L([[-10, -70], [-14, 0], [-10, 50]], 3, "#cfae74"); L([[16, -50], [12, 10]], 3, "#cfae74");
+    /* perçem */
+    P([[-58, -168], [-34, -204], [-6, -190], [16, -212], [38, -186], [62, -170], [44, -128], [26, -146], [14, -100], [-4, -138], [-24, -108], [-34, -142], [-52, -128]], "#fff6df", { c: 1, w: 3.2, e: 8 });
+    /* gözler */
+    for (const s of [-1, 1]) at(s * 66, -44, [s, 1], 0, () => {
+      if (blink) { L([[-22, 0], [0, 10], [24, 2]], 6); return; }
+      P([[-23, -4], [-14, -25], [10, -26], [25, -6], [19, 18], [-2, 25], [-20, 16]], "#2a1a12", { c: 1, w: 3.4, b: .5 });
+      P(E(s * look[0] * 6 + 5, look[1] * 5 - 7, 6.5, 7.5, 9), "#fff", { c: 1, w: 0, e: 0, b: .3 }); P(E(s * look[0] * 6 - 6, look[1] * 5 + 7, 3, 3, 7), "#fff", { c: 1, w: 0, e: 0, a: .7, b: .2 });
+      L([[-24, -12], [-12, -29], [12, -30], [30, -6]], 4.4); L([[26, -12], [40, -16]], 3.2); L([[19, -22], [32, -32]], 3.2); L([[-22, -50], [0, -62], [24, -52]], 4, "#cfae74"); });
+    /* ağız, burun, başak */
+    at(chew * 7, 0, 1, 0, () => { P([[-66, 150], [66, 150], [48, 206], [0, 220], [-48, 206]], "#ecd3a4", { c: 1, w: 3.6, e: 10 });
+      at(40, 186, 1, .35 + chew * .06, () => { L([[0, 0], [60, 4], [118, -12]], 7); L([[0, 0], [60, 4], [118, -12]], 3.6, "#e0a92f"); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) at(112 + i * 14, -10 - i * 4, 1, s * .6 - .2, () => P(E(10, 0, 13, 6, 8), "#f0b53c", { c: 1, w: 2, e: 3 })); }); });
+    P([[-88, 92], [-50, 70], [0, 78], [50, 70], [88, 92], [94, 138], [58, 176], [0, 184], [-58, 176], [-94, 138]], "#eba592", { c: 1, w: 4, e: 16 });
+    for (const s of [-1, 1]) P([[s * 34, 112], [s * 58, 100], [s * 66, 122], [s * 48, 134]], "#6d3630", { c: 1, w: 2.4, e: 4 });
+    L([[-34, 160], [0, 168], [34, 160]], 3.6, "#8c4a40"); L([[-60, 92], [-40, 86]], 5, "#fbd3c4"); });
+}
+
+/* ------- Sahneler: bir kez boyanan katmanlar + canlı parçalar ------- */
+const SEASON = {
+  ilkbahar: { sky: "#a5dcd3", ray: "#c4ebe0", far: "#5f9f6b", tree: ["#f2a9b6", "#86bf5f", "#f7c6cd"], f: ["#8cc462", "#6fae55", "#a8d274", "#4f9450"], line: "#3f7f45", bit: "#f7c6cd", cloud: "#fffaf0" },
+  yaz: { sky: "#f4bf4a", ray: "#f9d374", far: "#3e7a4d", tree: ["#3f8350", "#2f6b43", "#5a9b54"], f: ["#d99a2e", "#4f8f4b", "#e6b244", "#2c6a42"], line: "#8f5f1c", cloud: "#fff3cf" },
+  sonbahar: { sky: "#f1ad72", ray: "#f7c592", far: "#8a5a35", tree: ["#c9552b", "#e08a2c", "#a63d25"], f: ["#c98a35", "#8d8a3c", "#dba046", "#6d7436"], line: "#7a4a1d", bit: "#d9662c", cloud: "#fdebd2" },
+  kis: { sky: "#b3d3de", ray: "#c8e1e8", far: "#6f8d93", tree: ["#2f6350", "#3c7560", "#28564a"], f: ["#eef5f6", "#dde9ed", "#f8fbfb", "#e6f0f2"], line: "#a9c0c8", bit: "#ffffff", cloud: "#f8fcfd" } };
+let season = "yaz", moo = -9, look = [0, 0], want = [0, 0];
+
+const scenes = [];
+function scene(sel, H, layers, live) { const cv = $(sel), s = { cv, H, layers, live, on: false, c: cv.getContext("2d") }; scenes.push(s); return s; }
+function size(s) {
+  const r = s.cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2, 2200 / r.width); if (!r.width) return;
+  s.k = r.height / s.H * d; s.W = r.width / r.height * s.H; s.cv.width = r.width * d; s.cv.height = r.height * d; tick = 0;
+  s.img = s.layers.map((f, i) => { const o = document.createElement("canvas"); o.width = s.cv.width; o.height = s.cv.height; g = o.getContext("2d"); g.scale(s.k, s.k); id = i * 1000; f(s.W, s.H); return o; });
+}
+function draw(s, t) { if (!s.img) size(s); if (!s.img) return; g = s.c; tick = Math.floor(t * 7) % 5; id = 5000; g.setTransform(1, 0, 0, 1, 0, 0);
+  const layer = i => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(s.img[i], 0, 0); g.restore(); }; g.setTransform(s.k, 0, 0, s.k, 0, 0); s.live(t, s.W, s.H, layer); }
+const bits = (t, n, W, H, col, r) => { for (let i = 0; i < n; i++) { const y = (rnd(i) * H + t * (26 + rnd(i + 50) * 34)) % H, x = (rnd(i + 99) * W + sin(t * .8 + i) * 22 + W) % W, z = r * (.6 + rnd(i + 7) * .8); P(E(x, y, z, z * .8, 7, t + i), col, { c: 1, w: 0, e: 1, b: .3 }); } };
+
+const spot = W => W > 900 ? { x: W * .73, y: 372, s: 1.02 } : W > 620 ? { x: W * .68, y: 446, s: .84 } : { x: W * .5, y: 486, s: .6 };
+const hero = scene("#cHero", 800, [
+  (W, H) => { const S = SEASON[season], c = spot(W); P(R(-20, -20, W + 40, H + 40), S.sky, { w: 0, e: 0 });
+    for (let i = 0; i < 22; i++) { const a = i / 22 * TAU, b = a + TAU / 46; P([[c.x, c.y], [c.x + cos(a) * 1900, c.y + sin(a) * 1900], [c.x + cos(b) * 1900, c.y + sin(b) * 1900]], S.ray, { w: 0, e: 0, a: .75 }); } },
+  (W, H) => { const S = SEASON[season], snow = season === "kis", f0 = x => 546 + sin(x * .006 + 1) * 26, f1 = x => 606 + sin(x * .005 + 3) * 30;
+    P(ridge(W, H, x => 504 + sin(x * .008) * 26 + sin(x * .021) * 8), S.far, { c: 1, w: 2, sh: 6, up: 1 });
+    for (let i = 0, x = -10; x < W + 40; x += 24 + rnd(i) * 20, i++) { const h = 88 + rnd(i + 40) * 74, y = f0(x) + 8, col = S.tree[i % 3]; (snow || i % 3 === 1) ? pine(x, y, h, snow ? col : S.far, snow) : leafy(x, y, h, col); }
+    P(ridge(W, H, f0), S.f[0], { c: 1, w: 2.6, sh: 8, up: 1 });
+    for (let i = -8; i < W / 60 + 8; i++) L([[W * .4 + (i * 60 - W * .4) * .55, f0(i * 60) + 14], [i * 74 - W * .1, 690]], 2.4, S.line, { a: .55 });
+    barn(W > 620 ? W * .47 : W * .17, W > 620 ? 612 : 598, W > 620 ? .95 : .55, snow);
+    P(ridge(W, H, f1), S.f[1], { c: 1, w: 2.6, sh: 9, up: 1 }); },
+  (W, H) => { const S = SEASON[season], c = spot(W), f = x => 752 - 22 * Math.exp(-(((x - c.x) / 330) ** 2)) + sin(x * .007) * 14;
+    P(ridge(W, H, f), S.f[2], { c: 1, w: 3, sh: 12, up: 1 }); for (let i = -14; i < W / 60 + 14; i++) L([[c.x + (i * 60 - c.x) * .8, f(i * 60) + 16], [c.x + (i * 60 - c.x) * 1.7, H + 20]], 3, S.line, { a: .55 });
+    for (let i = 0; i < W / 9; i++) { const x = i * 9 + rnd(i) * 8, h = 18 + rnd(i + 80) * 30; L([[x, H + 6], [x + 3, H - h * .5 - 22], [x + (rnd(i + 9) - .5) * 22, H - h - 26]], 4, S.f[3]); } }
+], (t, W, H, layer) => { const S = SEASON[season], c = spot(W), hit = Math.max(0, 1 - (t - moo) / 1.3) * (t >= moo ? 1 : 0);
+  layer(0); for (let i = 0; i < 4; i++) cloud(((rnd(i + 4) * W + i * 320 + t * 9) % (W + 260)) - 130, (W > 620 ? 90 : 330) + rnd(i + 70) * (W > 620 ? 190 : 80), .7 + rnd(i) * .6, S.cloud);
+  layer(1);
+  if (W > 700) { sideCow(W * .3, 690, .52, t, { flip: 1 }); sideCow(W * .4, 706, .44, t + 2, { col: "#c98549", spot: "#f3e2c0" }); }
+  at(c.x, c.y - hit * sin(hit * Math.PI) * 20, c.s, 0, () => cow(t, look, hit));
+  layer(2); if (S.bit) bits(t, W / 26, W, H, S.bit, season === "kis" ? 5 : 7);
+  if (hit > 0) { g.save(); g.translate(c.x - 190 * c.s, c.y - 250 * c.s); g.rotate(-.14); g.globalAlpha = Math.min(1, hit * 3); g.font = `900 ${92 * c.s}px Fraunces,Georgia,serif`; g.textAlign = "center"; g.lineJoin = "round"; g.lineWidth = 14; g.strokeStyle = "#fffaf0"; g.strokeText("Möö!", 0, 0); g.fillStyle = "#b23a2c"; g.fillText("Möö!", 0, 0); g.restore(); } });
+
+const mid = (W, f) => at(W / 2, 0, 1, 0, f);       // ürün sahneleri ortadan kurulur, yükseklik 440
+scene("#cBesi", 440, [(W, H) => { P(R(-9, -9, W + 18, H + 18), "#f9d374", { w: 0, e: 0 }); P(E(W * .8, 96, 46), "#fff3cf", { c: 1, w: 0, sh: 5 });
+  P(ridge(W, H, x => 210 + sin(x * .011) * 26), "#3e7a4d", { c: 1, sh: 6, up: 1 }); for (let i = 0; i < W / 34; i++) (i % 2 ? pine : leafy)(i * 34 + rnd(i) * 14, 236 + sin(i * .37) * 24, 70 + rnd(i + 3) * 46, ["#2f6b43", "#5a9b54", "#3f8350"][i % 3]);
+  const f = x => 268 + sin(x * .008 + 2) * 16; P(ridge(W, H, f), "#6fae55", { c: 1, sh: 7, up: 1 }); fence(-10, W + 40, x => f(x) + 12); P(ridge(W, H, x => 374 + sin(x * .01) * 8), "#8fbf62", { c: 1, sh: 8, up: 1 }); }],
+  (t, W, H, layer) => { layer(0); mid(W, () => { sideCow(-84, 404, 1.45, t); sideCow(196, 416, .72, t + 1, { calf: 1, flip: 1, col: "#c98549", spot: "#f3e2c0", head: .1 }); });
+    for (let i = 0; i < W / 16; i++) L([[i * 16, 446], [i * 16 + 2, 424], [i * 16 + sin(t * 1.5 + i) * 5 + (rnd(i) - .5) * 12, 398 + rnd(i + 5) * 14]], 4, "#4f8f4b"); });
+
+const table = (W, H, wall, stripe, wood) => { P(R(-9, -9, W + 18, H + 18), wall, { w: 0, e: 0 }); for (let x = W / 2 % 80 - 80; x < W; x += 80) P(R(x, -9, 38, H), stripe, { w: 0, e: 0 }); P(R(-9, 340, W + 18, 130), wood, { sh: 8, up: 1 }); for (const y of [372, 408]) L([[0, y], [W / 2, y + 4], [W, y]], 2, INK, { a: .35 }); };
+scene("#cSut", 440, [(W, H) => table(W, H, "#9fd3e0", "#b4dfe9", "#c08a52")], (t, W, H, layer) => { layer(0); mid(W, () => {
+  const k = (t % 7) / 7, fill = Math.min(1, k * 1.5), pour = k < .67, tip = pour ? Math.min(1, k * 12) : Math.max(0, 1 - (k - .67) * 9), top = 352 - fill * 118;
+  if (pour && k > .07) { P([[34, 116], [50, 118], [92, 170], [96, top + 6], [76, top + 6], [74, 180]], "#fffdf6", { c: 1, w: 2 }); }
+  P([[36, 200], [48, 160], [128, 160], [142, 200], [146, 350], [128, 364], [48, 364], [32, 350]], "#e4f5f8", { a: .55, sh: 6 });
+  if (fill > .03) P([[38, top + sin(t * 6) * 3], [88, top - sin(t * 6) * 3], [140, top + sin(t * 6 + 2) * 3], [141, 346], [126, 358], [50, 358], [37, 346]], "#fffdf6", { w: 0, e: 6 });
+  L([[142, 206], [184, 216], [182, 300], [144, 314]], 9, INK); L([[142, 206], [184, 216], [182, 300], [144, 314]], 4.6, "#e4f5f8"); L([[52, 196], [50, 320]], 6, "#fff", { a: .9 });
+  if (pour && k > .12) for (let i = 0; i < 4; i++) { const q = (t * 2.2 + i / 4) % 1; P(E(86 + (i - 1.5) * 22 * q, top - 26 * sin(q * Math.PI), 4, 5, 7), "#fffdf6", { c: 1, w: 1.4, e: 1 }); }
+  at(-86, 352 - tip * 82, 1, tip * .92, () => { L([[-62, -150], [-98, -128], [-96, -84], [-66, -70]], 12); L([[-62, -150], [-98, -128], [-96, -84], [-66, -70]], 6, "#b9c6c6");
+    P([[-38, -200], [38, -200], [36, -166], [66, -130], [70, 0], [-70, 0], [-66, -130], [-36, -166]], "#c9d4d2", { sh: 8, w: 3 }); P(R(-46, -212, 92, 16), "#dfe7e4", { w: 2.8 });
+    for (const y of [-124, -24]) L([[-66, y], [0, y + 6], [67, y]], 3, "#7f918f"); L([[-46, -112], [-50, -36]], 9, "#f5faf8"); });
+  for (const [x, s] of [[-196, 1], [220, .8]]) at(x, 372, s, 0, () => { P([[-22, 0], [-24, -66], [-10, -92], [-10, -112], [10, -112], [10, -92], [24, -66], [22, 0]], "#fffdf6", { sh: 5 }); P(R(-13, -124, 26, 14), "#b23a2c"); }); }); });
+
+scene("#cYag", 440, [(W, H) => table(W, H, "#f7cf5e", "#fbdb7d", "#a86a3c")], (t, W, H, layer) => { layer(0); mid(W, () => {
+  const up = Math.abs(sin(t * 2.6)) * 62;
+  L([[-120, 170], [-120, 56 - up]], 15, INK, { c: 0 }); L([[-120, 170], [-120, 56 - up]], 9, "#c89158", { c: 0 }); P(R(-146, 46 - up, 52, 14), "#8a5a33");
+  P([[-164, 150], [-76, 150], [-56, 368], [-184, 368]], "#c08a52", { sh: 9, w: 3 }); for (const d of [-26, 0, 26]) L([[-120 + d, 152], [-120 + d * 1.5, 366]], 2, INK, { a: .5 });
+  for (const [y, w] of [[182, 47], [258, 54], [334, 61]]) P([[-120 - w, y], [-120 + w, y], [-120 + w + 2, y + 15], [-120 - w - 2, y + 15]], "#5a6b66", { w: 2 }); P(E(-120, 150, 52, 13), "#dca567", { c: 1, w: 2.8 });
+  if (up < 12) for (const s of [-1, 1]) P(E(-120 + s * 46, 132 - up, 5, 6, 7), "#fffdf6", { c: 1, w: 1.4 });
+  P(E(110, 368, 140, 22, 18), "#fffaf0", { c: 1, sh: 7 }); P(E(110, 364, 104, 13, 16), "#dfe9e4", { c: 1, w: 0 });
+  P([[36, 282], [66, 256], [196, 256], [168, 282]], "#ffeb9c", { sh: 0 }); P([[36, 282], [168, 282], [168, 360], [36, 360]], "#fbd95b", { w: 2.8 }); P([[168, 282], [196, 256], [196, 334], [168, 360]], "#e6b53a", { w: 2.8 });
+  const c = (t % 5) / 5, q = Math.min(1, c * 2.4), z = q * q * (3 - 2 * q); P([[26 - z * 30, 288 + z * 40], [36 - z * 24, 284 + z * 40], [30 - z * 18, 360], [14 - z * 30, 362]], "#ffe885", { c: 0 });
+  at(34, 262 + (c < .42 ? z * 92 : 92 - Math.min(1, (c - .42) * 4) * 92) - 6, 1, -.12, () => { P([[-20, 0], [120, -8], [128, 4], [-14, 16]], "#dfe7e4"); P([[122, -12], [204, -20], [210, -2], [126, 8]], "#7a4a2a"); }); }); });
+
+scene("#cPeynir", 440, [(W, H) => { table(W, H, "#bf4430", "#cc563f", "#8a5a33"); mid(W, () => { P([[-250, 350], [214, 350], [250, 396], [-286, 396]], "#d6a062", { sh: 9 }); P([[-286, 396], [250, 396], [250, 412], [-286, 412]], "#a8733f"); }); }], (t, W, H, layer) => { layer(0); mid(W, () => {
+  const c = (t % 6) / 6, z = c < .3 ? c / .3 : c < .75 ? 1 : 1 - (c - .75) / .25, m = z * z * (3 - 2 * z), cx = -56, cy = 218, rx = 168, ry = 52, h = 126, a0 = .1, a1 = 1.02;
+  const arc = (a, b, y) => Array.from({ length: 15 }, (_, i) => { const a2 = a + (b - a) * i / 14; return [cx + cos(a2) * rx, y + sin(a2) * ry]; }), pt = (a, y) => [cx + cos(a) * rx, y + sin(a) * ry];
+  P([[cx - rx, cy], ...arc(Math.PI, 0, cy + h).map(p => p), [cx + rx, cy]], "#e79f2b", { sh: 10, w: 3, b: .7 });
+  P([[cx, cy], pt(a1, cy), pt(a1, cy + h), [cx, cy + h * .86]], "#ffe28a", { w: 2.8, b: .6 }); P([[cx, cy], pt(a0, cy), pt(a0, cy + h), [cx, cy + h * .86]], "#f9d264", { w: 2.8, b: .6 });
+  P([[cx, cy], ...arc(a1, TAU + a0, cy)], "#ffd257", { w: 3, b: .7 });
+  for (const [x, y, r] of [[-150, 212, 13], [-84, 190, 9], [-30, 184, 12], [44, 196, 9], [-110, 238, 10]]) P(E(x, y, r, r * .5, 9), "#d9932a", { c: 1, w: 1.8, e: 3 });
+  at(m * 118, m * 26, 1, 0, () => { P([pt(a0, cy), ...arc(a0, a1, cy).slice(1), pt(a1, cy + h), ...arc(a1, a0, cy + h).slice(1)], "#e79f2b", { sh: 8, w: 3, b: .5 }); P([[cx, cy], pt(a1, cy), pt(a1, cy + h), [cx, cy + h * .86]], "#ffe28a", { w: 3, b: .5 }); P([[cx, cy], ...arc(a0, a1, cy)], "#ffd257", { w: 3, b: .5 });
+    for (const [x, y, r] of [[-26, 268, 9], [-8, 310, 12], [-36, 316, 6]]) P(E(x, y, r * .8, r, 9), "#e0a236", { c: 1, w: 1.8, e: 3 }); });
+  for (const [x, y] of [[-236, 372], [-214, 384], [206, 384]]) P(E(x, y, 13, 12, 10), "#3d5a34", { c: 1, w: 2.2 }); }); });
+
+const roadX = (k, W) => W * (W > 700 ? .62 : .5) + sin(k * 4.4 + .3) * (1 - k) * 150 * Math.min(1, W / 900) + k * (W > 700 ? 60 : 20), roadY = k => 800 - 390 * (1 - (1 - k) ** 1.7), roadW = k => 128 * (1 - k) ** 1.5 + 9;
+scene("#cYol", 760, [(W, H) => {
+  P(R(-9, -9, W + 18, H + 18), "#c3dbe2", { w: 0, e: 0 }); P(ridge(W, H, x => 372 + sin(x * .006) * 30), "#a9c5cd", { c: 1, w: 0 });
+  for (let i = 0, x = -10; x < W + 40; x += 21 + rnd(i) * 17, i++) { const h = 110 + rnd(i + 11) * 90, y = 428 + rnd(i + 5) * 10; i % 5 < 2 ? pine(x, y, h, "#3c7560", 1) : leafy(x, y, h, ["#a8642f", "#b98042"][i % 2], i % 5 < 4); }
+  P(ridge(W, H, x => 414 + sin(x * .01) * 8), "#f7fbfb", { c: 1, w: 2.4, sh: 6, up: 1 });
+  const l = [], r = [], a = [], b = []; for (let i = 0; i <= 26; i++) { const k = i / 26, x = roadX(k, W), y = roadY(k), w = roadW(k); l.push([x - w, y]); r.unshift([x + w, y]); a.push([x - w * .5, y]); b.push([x + w * .5, y]); }
+  P([...l, ...r], "#d3c6b2", { c: 1, w: 2.4, e: 16 }); for (const p of [a, b]) for (let i = 0; i < 26; i++) L([p[i], p[i + 1]], Math.max(2, roadW(i / 26) * .28), "#98836a", { a: .75, b: .3 });
+  barn(roadX(1, W) + (W > 700 ? 150 : 96), 436, .62, 1);
+  const f = x => 474 + Math.abs(x - roadX(.8, W)) * .06, gx = roadX(.72, W), gw = roadW(.72) + 14; fence(-10, gx - gw - 20, f, .9); fence(gx + gw + 20, W + 40, f, .9);
+  for (const s of [-1, 1]) { P(R(gx + s * gw - 6, 402, 12, 84), "#6b4429", { sh: 4 }); P([[gx + s * gw - 10, 402], [gx + s * gw, 390], [gx + s * gw + 10, 402]], "#fbfdfd"); }
+  for (const [u, y, h] of W > 700 ? [[.03, 700, 270], [.13, 750, 210], [.93, 720, 300], [.84, 770, 190]] : [[.03, 720, 190], [.95, 740, 210]]) { P(E(W * u, y, h * .24, 11, 12), "#cfe0e5", { c: 1, w: 0 }); pine(W * u, y, h, "#2f6350", 1); }
+}], (t, W, H, layer) => { layer(0); const k = .05 + (t % 26) / 26 * .84, x = roadX(k, W), y = roadY(k), s = roadW(k) / 74, a = Math.min(1, (.89 - k) * 14, (k - .05) * 20);
+  g.save(); g.globalAlpha = Math.max(0, a); at(x, y, s, sin(t * 9) * .012, () => {
+    for (const q of [0, 1, 2]) { const m = (t * .9 + q / 3) % 1; P(E(30 + m * 22, -132 - m * 60, 8 + m * 13, 8 + m * 11, 9), "#8fa3a8", { c: 1, w: 0, a: (1 - m) * .6 }); }
+    P(R(26, -128, 8, 50), "#3b4643"); P([[-30, -46], [30, -46], [28, -84], [-28, -84]], "#b23a2c", { w: 3 }); P([[-31, -84], [31, -84], [27, -130], [-27, -130]], "#cfe6ec", { w: 3 }); P([[-37, -128], [37, -128], [30, -142], [-30, -142]], "#8d2a20", { w: 3 });
+    P(E(0, -98, 13, 14, 10), "#e9b184", { c: 1 }); P([[-15, -103], [-11, -118], [11, -118], [15, -103]], "#1f4a33"); P([[-20, -84], [-14, -90], [14, -90], [20, -84]], "#2f6b8a");
+    for (const d of [-1, 1]) { P([[d * 30, -72], [d * 60, -72], [d * 62, 0], [d * 30, 0]], "#2d3431", { w: 3.4, sh: 5 }); for (let i = 0; i < 5; i++) { const q = (i / 5 + t * .8) % 1; L([[d * 32, -4 - q * 64], [d * 46, -10 - q * 58], [d * 59, -4 - q * 64]], 3.4, "#68736e", { b: .3 }); } P(E(d * 22, -56, 5, 4, 8), "#f4bf4a", { c: 1, w: 1.6 }); }
+    P(R(-28, -40, 56, 12), "#8d2a20"); }); g.restore();
+  bits(t, W / 16, W, H, "#ffffff", 4.6); });
+
+/* ------- Çalıştırma: yalnızca görünen sahneler, saniyede 24 kare ------- */
+const still = matchMedia("(prefers-reduced-motion:reduce)"); let last = 0;
+const now = () => still.matches ? 2.6 : performance.now() / 1000;
+function paintAll(force) { for (const s of scenes) if (s.on || force) draw(s, window.__t ?? now()); }
+function loop(ms) { requestAnimationFrame(loop); if (still.matches || ms - last < 41) return; last = ms; for (const i of [0, 1]) look[i] += (want[i] - look[i]) * .16; paintAll(); }
+const seen = new IntersectionObserver(es => { for (const e of es) { const s = scenes.find(q => q.cv === e.target); s.on = e.isIntersecting; if (s.on) draw(s, now()); } }, { rootMargin: "80px" });
+const sized = new ResizeObserver(es => { for (const e of es) { const s = scenes.find(q => q.cv === e.target); s.img = null; if (s.on) draw(s, now()); } });
+for (const s of scenes) { seen.observe(s.cv); sized.observe(s.cv); }
+addEventListener("pointermove", e => { const c = spot(hero.W || 1200), r = hero.cv.getBoundingClientRect(), q = r.height / 800, m = v => Math.max(-1, Math.min(1, v)); want = [m((e.clientX - r.left - c.x * q) / 420), m((e.clientY - r.top - c.y * q) / 320)]; });
+hero.cv.addEventListener("click", () => { if (!still.matches) moo = now(); });
+function setSeason(k) { season = k; for (const b of $$("#seasons button")) b.setAttribute("aria-pressed", b.dataset.s === k); hero.img = null; draw(hero, now()); }
+$("#seasons").addEventListener("click", e => { if (e.target.dataset.s) setSeason(e.target.dataset.s); });
+setSeason("yaz"); requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
