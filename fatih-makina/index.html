@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Fatih Makina</title>
+<meta name="claude:search" content="Website of Fatih Makina, a dealer of used and new industrial machinery. Visitors browse a filterable machine catalog, open machine detail pages, collect machines into a quote list and offer their own machine for sale. It opens with a 3D lathe that comes apart into labelled pieces, on a cobalt blue ground with yellow buttons. In Turkish: ikinci el ve sıfır sanayi makineleri sitesi.">
+<meta name="description" content="İkinci el ve sıfır sanayi makineleri: torna, freze, abkant, giyotin, pres, kompresör, forklift. Makine alım ve satımı.">
+<meta name="robots" content="noindex"><!-- ilanlar örnek olduğu sürece; gerçek stok girilince silinecek -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="atla" href="#makineler">Makinelere geç</a>
+<header>
+  <a class="logo" href="#ana">Fatih Makina</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menü</button>
+  <nav id="nav" aria-label="Ana menü">
+    <a href="#makineler">Makineler</a><a href="#makina-sat">Makinenizi alalım</a><a href="#iletisim">İletişim</a>
+    <a class="dg bos" href="#teklif">Teklif listesi <b id="sayac">0</b></a>
+  </nav>
+</header>
+
+<main>
+<div data-sayfa="ana">
+  <section class="acilis">
+    <div class="soz">
+      <h1>İkinci el ve sıfır sanayi makineleri</h1>
+      <p>Torna, freze, abkant, pres, kompresör ve forklift alıyor, satıyoruz.</p>
+      <p class="iki"><a class="dg" href="#makineler">Makinelere bak</a><a class="dg bos" href="#makina-sat">Makinemi satacağım</a></p>
+    </div>
+    <div class="sahne" id="sahne">
+      <img id="afis" src="img/torna-afis.webp" alt="Üniversal torna tezgâhı çizimi">
+      <canvas id="tuval" aria-hidden="true"></canvas>
+      <div id="etiketler"></div>
+    </div>
+    <div class="alt">
+      <label class="ac" id="acl" hidden>Parçalarına ayır<input id="ac" type="range" min="0" max="100" value="100"></label>
+      <div class="cip" id="cipler" role="group" aria-label="Torna parçaları"></div>
+      <p id="not" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="bant">
+    <h2>Ne arıyorsunuz?</h2>
+    <div class="kat" id="kat"></div>
+  </section>
+
+  <section class="bant ust0">
+    <h2>Öne çıkan makineler</h2>
+    <div class="liste" id="one"></div>
+    <p class="ornek">Bu sayfadaki ilanlar ve çizimler örnektir, stoktaki makineler eklenince değişecek.</p>
+    <a class="dg koyu" href="#makineler">Bütün makineler</a>
+  </section>
+
+  <section class="sat">
+    <div>
+      <h2>Kullanmadığınız makineyi alalım</h2>
+      <p>Tek tezgâh ya da komple atölye. Üç bilgi yeterli:</p>
+      <a class="dg" href="#makina-sat">Makinemi satacağım</a>
+    </div>
+    <dl>
+      <div><dt>Etiket fotoğrafı</dt><dd>Marka, model ve yıl üstündeki plakadan okunur.</dd></div>
+      <div><dt>Genel fotoğraf</dt><dd>Önden ve arkadan birer kare, mümkünse çalışırken kısa video.</dd></div>
+      <div><dt>Bulunduğu yer</dt><dd>İl, ilçe ve yükleme için vinç ya da forklift olup olmadığı.</dd></div>
+    </dl>
+  </section>
+</div>
+
+<div data-sayfa="makineler" hidden>
+  <section class="bant">
+    <h1>Makineler</h1>
+    <div class="suz">
+      <label class="ara">Ara<input id="ara" type="search" placeholder="Örneğin torna, 135 ton"></label>
+      <label>Kategori<select id="fkat"><option value="">Hepsi</option></select></label>
+      <label>Durum<select id="fdurum"><option value="">Hepsi</option><option>İkinci el</option><option>Sıfır</option></select></label>
+      <label>Sırala<select id="fsira"><option value="">Öne çıkan</option><option value="yeni">Model yılı, yeniden eskiye</option><option value="eski">Model yılı, eskiden yeniye</option><option value="ad">İsme göre</option></select></label>
+    </div>
+    <p id="adet" aria-live="polite"></p>
+    <div class="liste" id="liste"></div>
+    <div id="bos" hidden><p>Bu aramaya uyan makine yok. Aradığınızı yazın, bulunca haber verelim.</p><button class="dg koyu" id="temizle">Filtreleri temizle</button> <a class="dg cizgi" href="#teklif">Aradığımı yazayım</a></div>
+    <p class="ornek">İlanlar ve çizimler örnektir, stoktaki makineler eklenince değişecek.</p>
+  </section>
+</div>
+
+<div data-sayfa="detay" hidden><section class="bant" id="detay"></section></div>
+
+<div data-sayfa="teklif" hidden>
+  <section class="bant form2">
+    <div><h1>Teklif listesi</h1><div id="secili"></div></div>
+    <form id="fteklif" data-baslik="Teklif isteği">
+      <label>Adınız<input id="t-ad" name="Ad" autocomplete="name" required></label>
+      <label>Telefonunuz<input id="t-tel" name="Telefon" type="tel" autocomplete="tel" required></label>
+      <label>Firma (isteğe bağlı)<input id="t-firma" name="Firma" autocomplete="organization"></label>
+      <label>Notunuz ya da aradığınız makine<textarea id="t-not" name="Not" rows="4"></textarea></label>
+      <button class="dg">Mesajı hazırla</button><div class="cikti" aria-live="polite"></div>
+    </form>
+  </section>
+</div>
+
+<div data-sayfa="makina-sat" hidden>
+  <section class="bant form2">
+    <div><h1>Makinenizi alalım</h1><p>Bilgileri doldurun, mesajınız hazır olsun. Fotoğrafları mesaja eklemeyi unutmayın: etiketi, önü ve arkası.</p><img src="img/kalipci-freze.jpg" alt="Kalıpçı freze çizimi" width="1000" height="750"></div>
+    <form id="fsat" data-baslik="Satılık makine">
+      <label>Makine<input id="s-mak" name="Makine" placeholder="Örneğin 100 ton eksantrik pres" required></label>
+      <div class="yan"><label>Marka ve model<input id="s-marka" name="Marka ve model"></label><label>Yılı<input id="s-yil" name="Yıl" inputmode="numeric" maxlength="4"></label></div>
+      <label>Durumu<select id="s-durum" name="Durum"><option>Çalışıyor</option><option>Arızalı</option><option>Sökülmüş, depoda</option></select></label>
+      <label>Bulunduğu il ve ilçe<input id="s-yer" name="Yer" required></label>
+      <div class="yan"><label>Adınız<input id="s-ad" name="Ad" autocomplete="name" required></label><label>Telefonunuz<input id="s-tel" name="Telefon" type="tel" autocomplete="tel" required></label></div>
+      <button class="dg">Mesajı hazırla</button><div class="cikti" aria-live="polite"></div>
+    </form>
+  </section>
+</div>
+
+<div data-sayfa="iletisim" hidden>
+  <section class="bant form2">
+    <div><h1>İletişim</h1><p>Fatih Makina ikinci el ve sıfır sanayi makineleri alır, satar. Makineyi görmek için gelmeden önce arayın.</p><p class="iki"><a class="dg koyu" href="#teklif">Teklif iste</a></p></div>
+    <dl class="bilgi" id="bilgi"></dl>
+  </section>
+</div>
+</main>
+
+<footer>
+  <a class="logo" href="#ana">Fatih Makina</a>
+  <div id="altkat"></div>
+  <div><a href="#makineler">Makineler</a><a href="#makina-sat">Makinenizi alalım</a><a href="#teklif">Teklif listesi</a><a href="#iletisim">İletişim</a></div>
+</footer>
+<script src="veri.js"></script>
+<script src="site.js"></script>
+<script src="three.min.js"></script>
+<script src="torna.js"></script>
+<script src="sahne.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
