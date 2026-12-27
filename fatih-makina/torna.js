@@ -4,12 +4,12 @@ const Cizim = (() => {
   T.ColorManagement.enabled = true;
   const boya = (renk, metal = 0.05, puruz = 0.42) => new T.MeshStandardMaterial({ color: renk, metalness: metal, roughness: puruz });
   const M = {
-    krem: boya('#e6e5dc'), ana: boya('#2450b4'), gri: boya('#9aa5a6'), koyu: boya('#2a3134', .2, .55),
+    krem: boya('#e6e5dc'), ana: boya('#b3201c'), gri: boya('#9aa5a6'), koyu: boya('#2a3134', .2, .55),
     celik: boya('#c9ced0', .92, .27), dokum: boya('#7d8688', .55, .5), siyah: boya('#15191b', .1, .6),
-    vurgu: boya('#ffb400', .05, .38), pirinc: boya('#c79a4b', .9, .32), cam: boya('#22383f', .3, .12),
+    vurgu: boya('#d3231d', .05, .38), pirinc: boya('#c79a4b', .9, .32), cam: boya('#22383f', .3, .12),
     mavi: boya('#3a6f9c'), ekran: boya('#0f2b33', .2, .2), beyaz: boya('#f5f5f1')
   };
-  M.govde = boya('#20262b', .2, .55);
+  M.govde = boya('#2a3134', .2, .55);
   const mesh = (g, m) => { const o = new T.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; };
   const koy = (o, x = 0, y = 0, z = 0) => { o.position.set(x, y, z); return o; };
   const grup = (...c) => { const g = new T.Group(); g.add(...c); return g; };

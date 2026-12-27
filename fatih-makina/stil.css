@@ -1,7 +1,7 @@
 @font-face{font-family:Archivo;src:url(archivo-latin-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
 @font-face{font-family:Archivo;src:url(archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 /* Renkler: --ana açılış ve üst bant, --ust onun üstündeki yazı, --derin koyu alan, --vurgu düğme */
-:root{--ust:#fff;--ana:#1c3f94;--kenar:#a9bbea;--derin:#122a66;--vurgu:#ffc41f;--vurgu2:#ffd660;--vyazi:#141a2b;--odak:#1c3f94}
+:root{--ana:#e3e6e4;--ust:#181c1e;--kenar:#5f696b;--derin:#23292c;--vurgu:#c8201c;--vurgu2:#a51714;--vyazi:#fff;--odak:#c8201c}
 :root{color-scheme:light;--ink:#182225;--ikinci:#4b585b;--zemin:#fff;--plaka:#dfe4e2;--cizgi:#c3cbc9;--k:3px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
