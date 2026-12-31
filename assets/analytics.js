@@ -156,9 +156,20 @@
     });
   }, true);
 
+  // Ders sayfalari: Play linkine sayfa etiketi (uygulama Install Referrer'dan okur) ve
+  // Android'de ustteki App Store dugmesi Play'e gider.
+  function magazaLinkleri() {
+    if (sayfaTipi(location.pathname).indexOf('ders_') !== 0) return;
+    var play = 'https://play.google.com/store/apps/details?id=com.netup.app&referrer=' + encodeURIComponent(
+      'utm_source=netup_site&utm_medium=konu&utm_campaign=' + location.pathname.replace(/^\/|\/(index\.html)?$/g, ''));
+    var secici = 'a[href*="play.google.com"]' +
+      (/Android/i.test(navigator.userAgent) ? ', .topbar a[href*="apps.apple.com"]' : '');
+    document.querySelectorAll(secici).forEach(function (a) { a.href = play; });
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', function () { magazaLinkleri(); init(); });
   } else {
-    init();
+    magazaLinkleri(); init();
   }
 })();
